@@ -1,23 +1,29 @@
-### Integrantes
-Isabella M. Ende Monteiro - 564803
+#  Water Flood Monitoring System
 
-### Credenciais oracle:
-user: rm564803
-password: 070905
+A web application built for FIAP's **Global Solution 2026.2** (*Object-Oriented Programming and Java Web Development*), aligned with the **CitizenTech** concept. The platform supports Civil Defense teams in monitoring sidewalk flooding during heavy rain, helping protect elderly citizens, people with disabilities, and residents of low-lying urban areas.
 
-### Versão: 
-Web
+---
 
-### DTO:
-Um único por entidade
+## About the Project
 
-| Parâmetro | Cálculo | Resultado |
-| :--- | :--- | :--- |
-| P1 | 564803 % 1000 = 803 | prefixo GS803 |
-| P2 | 10 + 2 * (564803 % 4) = 10+2*(3) = 16 | L = 16cm (Atenção a partir de 8cm) |
-| P3 | (564803 / 10) % 3 = 56480,3 % 3 = 2 | possuiPiscinao (Boolean) |
-| P4 | (564803 / 100) % 3 = 5648,03 % 3 = 2 | nome do bairro (A a Z) e, no empate,logradouro |
-| P5 | (564803 / 1000) % 2 = 564,803 % 2 =0 | bloquear a exclusão |
+The system provides full management of neighborhoods, sidewalk segments, and water-level sensor readings, consolidating data into a **Neighborhood Dashboard** that displays the latest risk status for each segment (**Normal**, **Attention**, or **Alert**) based on automated business rules.
 
+### Key Features
+- **Neighborhood CRUD:** create, list (sorted alphabetically), edit, and delete neighborhoods with referential integrity protection (blocks deletion if sidewalk segments are linked).
+- **Sidewalk Segment CRUD:** manage street names, sidewalk types, elevation (altitude), and neighborhood associations, featuring custom sorting and configured deletion rules.
+- **Sensor Reading CRUD:** log timestamps and water depth (cm) with automated status calculation (`NORMAL`, `ATENCAO`, or `ALERTA`) handled in the service layer.
+- **Neighborhood Dashboard (`/bairros/{id}/painel`):** consolidated view of the most recent reading per segment alongside status summary counters.
 
+---
 
+## Architecture & Tech Stack
+
+The project follows a strict **layered architecture** (`controller`, `service`, `repository`, `mapper`, `dto`, and `domain`) to ensure separation of concerns:
+
+- **Back-end:** Java 21, Spring Boot 3.x, Maven
+- **Web & Templates:** Spring Web (`@Controller`) and Thymeleaf
+- **Persistence:** Spring Data JPA (*derived query methods* only) and **Oracle Database**
+- **Validation:** Bean Validation (`@Valid`)
+- **Mapping:** Custom manual Mappers (`@Component`) for Entity–DTO conversion
+
+---
