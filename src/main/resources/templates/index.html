@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cidade em Dia de Chuva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="brand" th:href="@{/}">Cidade em Dia de Chuva</a>
+    <nav>
+        <a th:href="@{/}">Início</a>
+        <a th:href="@{/bairros}">Bairros</a>
+        <a th:href="@{/trechos}">Trechos</a>
+        <a th:href="@{/leituras}">Leituras</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Monitoramento de Alagamentos</h1>
+    <p class="subtitulo">
+        Cadastre bairros e trechos de calçada, registre leituras dos sensores e acompanhe o painel de situação em tempo real.
+    </p>
+
+    <div class="cards-resumo">
+        <div class="card-status">
+            <div class="rotulo" style="margin-bottom: 12px;">Cadastro de regiões e painéis</div>
+            <a class="btn btn-primario" th:href="@{/bairros}">Acessar Bairros</a>
+        </div>
+        <div class="card-status">
+            <div class="rotulo" style="margin-bottom: 12px;">Trechos de calçada monitorados</div>
+            <a class="btn btn-primario" th:href="@{/trechos}">Acessar Trechos</a>
+        </div>
+        <div class="card-status">
+            <div class="rotulo" style="margin-bottom: 12px;">Registros de lâmina de água</div>
+            <a class="btn btn-primario" th:href="@{/leituras}">Acessar Leituras</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

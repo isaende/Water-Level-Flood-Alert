@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bairro - Cidade em Dia de Chuva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="brand" th:href="@{/}">Cidade em Dia de Chuva</a>
+    <nav>
+        <a th:href="@{/}">Início</a>
+        <a th:href="@{/bairros}">Bairros</a>
+        <a th:href="@{/trechos}">Trechos</a>
+        <a th:href="@{/leituras}">Leituras</a>
+    </nav>
+</header>
+
+<main>
+    <h1 style="margin-bottom: 20px;" th:text="${bairroDTO.id == null} ? 'Novo bairro' : 'Editar bairro'"></h1>
+
+    <div class="card-form">
+        <form th:action="@{/bairros/salvar}" th:object="${bairroDTO}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input id="nome" type="text" th:field="*{nome}">
+                <div class="erro-campo" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="zona">Zona</label>
+                <select id="zona" th:field="*{zona}">
+                    <option value="">Selecione...</option>
+                    <option th:each="z : ${zonas}" th:value="${z}" th:text="${z}"></option>
+                </select>
+                <div class="erro-campo" th:if="${#fields.hasErrors('zona')}" th:errors="*{zona}"></div>
+            </div>
+
+            <div class="campo-checkbox">
+                <input id="possuiPiscinao" type="checkbox" th:field="*{possuiPiscinao}">
+                <label for="possuiPiscinao">Possui piscinão</label>
+            </div>
+
+            <div class="acoes">
+                <button class="btn btn-primario" type="submit">Salvar</button>
+                <a class="btn btn-secundario" th:href="@{/bairros}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

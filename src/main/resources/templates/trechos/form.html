@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trecho - Cidade em Dia de Chuva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="brand" th:href="@{/}">Cidade em Dia de Chuva</a>
+    <nav>
+        <a th:href="@{/}">Início</a>
+        <a th:href="@{/bairros}">Bairros</a>
+        <a th:href="@{/trechos}">Trechos</a>
+        <a th:href="@{/leituras}">Leituras</a>
+    </nav>
+</header>
+
+<main>
+    <h1 style="margin-bottom: 20px;" th:text="${trecho.id == null} ? 'Novo trecho' : 'Editar trecho'"></h1>
+
+    <div class="card-form">
+        <form th:action="@{/trechos/salvar}" th:object="${trecho}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="logradouro">Logradouro</label>
+                <input id="logradouro" type="text" th:field="*{logradouro}">
+                <div class="erro-campo" th:if="${#fields.hasErrors('logradouro')}" th:errors="*{logradouro}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="bairroId">Bairro</label>
+                <select id="bairroId" th:field="*{bairroId}">
+                    <option value="">Selecione...</option>
+                    <option th:each="b : ${bairros}" th:value="${b.id}" th:text="${b.nome}"></option>
+                </select>
+                <div class="erro-campo" th:if="${#fields.hasErrors('bairroId')}" th:errors="*{bairroId}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="tipoCalcada">Tipo de calçada</label>
+                <select id="tipoCalcada" th:field="*{tipoCalcada}">
+                    <option value="">Selecione...</option>
+                    <option th:each="tc : ${tiposCalcada}" th:value="${tc}" th:text="${tc}"></option>
+                </select>
+                <div class="erro-campo" th:if="${#fields.hasErrors('tipoCalcada')}" th:errors="*{tipoCalcada}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="altitude">Altitude (m)</label>
+                <input id="altitude" type="number" th:field="*{altitude}">
+                <div class="erro-campo" th:if="${#fields.hasErrors('altitude')}" th:errors="*{altitude}"></div>
+            </div>
+
+            <div class="acoes">
+                <button class="btn btn-primario" type="submit">Salvar</button>
+                <a class="btn btn-secundario" th:href="@{/trechos}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

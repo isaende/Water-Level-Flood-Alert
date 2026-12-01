@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bairros - Cidade em Dia de Chuva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="brand" th:href="@{/}">Cidade em Dia de Chuva</a>
+    <nav>
+        <a th:href="@{/}">Início</a>
+        <a th:href="@{/bairros}">Bairros</a>
+        <a th:href="@{/trechos}">Trechos</a>
+        <a th:href="@{/leituras}">Leituras</a>
+    </nav>
+</header>
+
+<main>
+    <div class="topo">
+        <h1>Bairros</h1>
+        <a class="btn btn-primario" th:href="@{/bairros/novo}">+ Novo bairro</a>
+    </div>
+
+    <div class="alerta-sucesso" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+    <div class="alerta-erro" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Zona</th>
+            <th>Possui piscinão</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${bairros}">
+            <td th:text="${b.nome}"></td>
+            <td th:text="${b.zona}"></td>
+            <td th:text="${b.possuiPiscinao} ? 'Sim' : 'Não'"></td>
+            <td class="acoes">
+                <a class="btn btn-secundario" th:href="@{/bairros/{id}/editar(id=${b.id})}">Editar</a>
+                <form th:action="@{/bairros/{id}/excluir(id=${b.id})}" method="post">
+                    <button class="btn btn-perigo" type="submit">Excluir</button>
+                </form>
+                <a class="btn btn-primario" th:href="@{/bairros/{id}/painel(id=${b.id})}">Painel</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(bairros)}">
+            <td colspan="4" style="text-align: center; color: #8b949e;">Nenhum bairro cadastrado.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

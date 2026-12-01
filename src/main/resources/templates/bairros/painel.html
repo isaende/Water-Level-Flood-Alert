@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do Bairro - Cidade em Dia de Chuva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="brand" th:href="@{/}">Cidade em Dia de Chuva</a>
+    <nav>
+        <a th:href="@{/}">Início</a>
+        <a th:href="@{/bairros}">Bairros</a>
+        <a th:href="@{/trechos}">Trechos</a>
+        <a th:href="@{/leituras}">Leituras</a>
+    </nav>
+</header>
+
+<main>
+    <h1 th:text="'Painel do bairro ' + ${bairro.nome}"></h1>
+    <p class="subtitulo">
+        Situação de cada trecho conforme a leitura mais recente. Atenção a partir de <strong>8 cm</strong> e Alerta a partir de <strong>16 cm</strong>.
+    </p>
+
+    <div class="cards-resumo">
+        <div class="card-status">
+            <div class="numero" style="color: #3fb950;" th:text="${qtdNormal}">0</div>
+            <div class="rotulo">em situação normal</div>
+        </div>
+        <div class="card-status">
+            <div class="numero" style="color: #d29922;" th:text="${qtdAtencao}">0</div>
+            <div class="rotulo">em atenção</div>
+        </div>
+        <div class="card-status">
+            <div class="numero" style="color: #ff7b72;" th:text="${qtdAlerta}">0</div>
+            <div class="rotulo">em alerta</div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Trecho</th>
+            <th>Tipo de calçada</th>
+            <th>Altitude (m)</th>
+            <th>Última lâmina</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${painel}">
+            <td th:text="${item.logradouro}"></td>
+            <td th:text="${item.tipoCalcada}"></td>
+            <td th:text="${item.altitude}"></td>
+            <td th:text="${item.ultimaLamina != null} ? ${item.ultimaLamina} + ' cm' : '—'"></td>
+            <td>
+                <span class="badge badge-normal" th:if="${item.ultimoStatus == 'NORMAL'}">NORMAL</span>
+                <span class="badge badge-atencao" th:if="${item.ultimoStatus == 'ATENCAO'}">ATENCAO</span>
+                <span class="badge badge-alerta" th:if="${item.ultimoStatus == 'ALERTA'}">ALERTA</span>
+                <span class="badge badge-neutro" th:if="${item.ultimoStatus == null}">Sem leitura</span>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(painel)}">
+            <td colspan="5" style="text-align: center; color: #8b949e;">Nenhum trecho cadastrado neste bairro.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+        <a class="btn btn-secundario" th:href="@{/bairros}">Voltar</a>
+    </div>
+</main>
+</body>
+</html>

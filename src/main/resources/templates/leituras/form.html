@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Leitura - Cidade em Dia de Chuva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="brand" th:href="@{/}">Cidade em Dia de Chuva</a>
+    <nav>
+        <a th:href="@{/}">Início</a>
+        <a th:href="@{/bairros}">Bairros</a>
+        <a th:href="@{/trechos}">Trechos</a>
+        <a th:href="@{/leituras}">Leituras</a>
+    </nav>
+</header>
+
+<main>
+    <h1 style="margin-bottom: 20px;" th:text="${leitura.id == null} ? 'Nova leitura' : 'Editar leitura'"></h1>
+
+    <div class="card-form">
+        <form th:action="@{/leituras/salvar}" th:object="${leitura}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="trechoId">Trecho</label>
+                <select id="trechoId" th:field="*{trechoId}">
+                    <option value="">Selecione...</option>
+                    <option th:each="t : ${trechos}"
+                            th:value="${t.id}"
+                            th:text="${t.logradouro} + ' (' + ${t.bairroNome} + ')'"></option>
+                </select>
+                <div class="erro-campo" th:if="${#fields.hasErrors('trechoId')}" th:errors="*{trechoId}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="dataHora">Data e hora</label>
+                <input id="dataHora" type="datetime-local" th:field="*{dataHora}">
+                <div class="erro-campo" th:if="${#fields.hasErrors('dataHora')}" th:errors="*{dataHora}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="laminaCm">Lâmina de água (cm)</label>
+                <input id="laminaCm" type="number" th:field="*{laminaCm}">
+                <div class="erro-campo" th:if="${#fields.hasErrors('laminaCm')}" th:errors="*{laminaCm}"></div>
+            </div>
+            
+
+            <div class="acoes">
+                <button class="btn btn-primario" type="submit">Salvar</button>
+                <a class="btn btn-secundario" th:href="@{/leituras}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
