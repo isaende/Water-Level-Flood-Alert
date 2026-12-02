@@ -1,5 +1,5 @@
 #  Water Flood Monitoring System
-![main page image](./images/main_image.png)
+![main page image](https://github.com/isaende/Water-Level-Flood-Alert/blob/main/images/main_page.png)
 A web application built for FIAP's **Global Solution 2026.2** (*Object-Oriented Programming and Java Web Development*), aligned with the **CitizenTech** concept. The platform supports Civil Defense teams in monitoring sidewalk flooding during heavy rain, helping protect elderly citizens, people with disabilities, and residents of low-lying urban areas.
 
 ---
